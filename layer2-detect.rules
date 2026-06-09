@@ -1,0 +1,2 @@
+# This rule generates an alert when the same source IP address sends 100 DHCP DISCOVER packets in 5 minutes to a DHCP server.
+alert udp any 68 -> any 67 (msg: "Possible DHCP starvation attempt"; sid:11; flow: to_server; threshold: type both, track by_src, count 100, seconds 300;)
